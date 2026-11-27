@@ -15,7 +15,7 @@
   function applyTheme() {
     const dark = mode === "dark" || (mode === "system" && systemDark.matches);
     root.dataset.theme = dark ? "dark" : "light";
-    themeColor.content = dark ? "#102322" : "#edf6f1";
+    themeColor.content = dark ? "#0f1414" : "#f6faf8";
 
     const preview = document.querySelector("[data-light-preview]");
     if (preview) preview.media = dark ? "not all" : "all";
