@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://miku552.top/sitemap.xml
+Sitemap: https://www.miku552.top/sitemap.xml
