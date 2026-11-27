@@ -402,7 +402,15 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
 }
 .footer-inner {
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
   padding-block: .58rem;
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
 }
 
 @media (max-width: 820px), (max-width: 1060px) and (orientation: portrait) and (hover: none) and (any-pointer: coarse) {
