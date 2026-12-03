@@ -313,14 +313,41 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
   overflow: hidden;
   min-height: 15.4rem;
   border-radius: var(--radius-card);
-  transition: background-color var(--state-motion), border-radius var(--state-motion);
+  --card-state-opacity: 0%;
+  --card-art-offset: 0;
+  --card-spatial-motion: 280ms cubic-bezier(.22, 1, .36, 1);
+  --card-effects-motion: var(--state-motion);
+  color: var(--card-foreground);
+  background-color: var(--card-background);
+  background-color: color-mix(in srgb, var(--card-background), currentColor var(--card-state-opacity));
+  transition: background-color var(--card-effects-motion), box-shadow var(--card-effects-motion),
+    border-radius var(--card-spatial-motion);
 }
+@supports (transition-timing-function: linear(0, 1)) {
+  .card {
+    /* CSS samples of Material 3 Expressive's fast spatial and effects springs. */
+    --card-spatial-motion: 300ms linear(0, .249, .659, .952, 1.078, 1.091, 1.056, 1.02, .998, .991, 1);
+    --card-effects-motion: 150ms linear(0, .237, .552, .764, .884, .945, .974, .988, .995, .998, 1);
+  }
+}
+@media (hover: hover) {
+  .card:hover:where(:not(:focus-visible, :active)) {
+    --card-state-opacity: 8%;
+    box-shadow: 0 .15rem .4rem var(--shadow);
+  }
+}
+.card:is(:focus-visible, :active) { --card-state-opacity: 12%; }
 .card:active { border-radius: 1.15rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .card:focus-visible { --card-art-offset: 1; }
+  @media (hover: hover) {
+    .card:hover { --card-art-offset: 1; }
+  }
+}
 .card-content { position: relative; z-index: 1; padding: clamp(1.2rem, 2vw, 1.65rem); }
 .card h3 { font-size: 1.45rem; line-height: 1.25; font-weight: 730; }
 .card p { margin-top: .56rem; line-height: 1.55; font-size: .96rem; }
-.card-project { background: var(--tertiary-container); color: var(--on-tertiary-container); }
-.card-project:is(:hover, :active) { background: color-mix(in srgb, var(--tertiary-container), var(--on-tertiary-container) 7%); }
+.card-project { --card-background: var(--tertiary-container); --card-foreground: var(--on-tertiary-container); }
 .card-project .card-content { max-width: 53%; }
 .card-project h3 { margin-top: .7rem; }
 .card-project h3 span { font-weight: 570; }
@@ -334,10 +361,9 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
   border-radius: 1rem;
   overflow: hidden;
   border: 1px solid var(--tertiary-accent);
-  transform: rotate(-4deg);
-  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  transform: translateY(calc(-.25rem * var(--card-art-offset))) rotate(calc(-4deg + 2deg * var(--card-art-offset)));
+  transition: transform var(--card-spatial-motion);
 }
-.card-project:is(:hover, :focus-visible) .app-preview { transform: translateY(-.15rem) rotate(-2deg); }
 .app-preview img { width: 100%; height: auto; display: block; }
 .card-arrow {
   position: absolute;
@@ -353,18 +379,15 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
   color: var(--tertiary-container);
 }
 
-.card-blog {
-  background: var(--secondary-container);
-  color: var(--on-secondary-container);
-}
-.card-blog:is(:hover, :active) { background: color-mix(in srgb, var(--secondary-container), var(--on-secondary-container) 7%); }
+.card-blog { --card-background: var(--secondary-container); --card-foreground: var(--on-secondary-container); }
 .card-blog::before, .card-blog::after {
   content: "";
   position: absolute;
   aspect-ratio: 1;
   pointer-events: none;
-  transform: rotate(-26deg);
+  transform: translateY(calc(-.25rem * var(--card-art-offset))) rotate(calc(-26deg + 7deg * var(--card-art-offset)));
   border-radius: 65% 35% 56% 44% / 45% 65% 35% 55%;
+  transition: transform var(--card-spatial-motion);
 }
 .card-blog::before {
   width: 55%;
@@ -394,14 +417,6 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
 .blog-symbol i { display: block; width: 1.23rem; height: 2px; border-radius: 2px; background: currentColor; }
 .blog-symbol i:last-child { width: .76rem; }
 .blog-link { display: inline-block; margin-top: .85rem; font-size: .95rem; font-weight: 650; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .blog-symbol { transition: transform var(--state-motion); }
-  .card-blog::before, .card-blog::after { transition: transform 280ms cubic-bezier(.22, 1, .36, 1); }
-  .card-blog:is(:hover, :focus-visible) .blog-symbol { transform: translateY(-.2rem) rotate(-6deg); }
-  .card-blog:is(:hover, :focus-visible)::before { transform: translate(-.35rem, -.5rem) rotate(-14deg); }
-  .card-blog:is(:hover, :focus-visible)::after { transform: translate(-.15rem, -.3rem) rotate(-19deg); }
-}
 
 .site-footer {
   margin-block-start: clamp(1.1rem, 2.7vh, 2.2rem);
@@ -446,7 +461,6 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
     aspect-ratio: 1.62;
     border-radius: .95rem;
   }
-  .card-project:is(:hover, :focus-visible) .app-preview { transform: none; }
   .app-preview img { height: 100%; object-fit: cover; object-position: top; }
   .card-blog { display: flex; align-items: flex-start; gap: .9rem; padding: 1.25rem; }
   .card-blog .card-content { padding: 0; }
@@ -473,7 +487,8 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .site-header nav a, .picker summary, .picker[open] .picker-panel, .shape-fill, .card, .app-preview, .button, .text-link {
+  .site-header nav a, .picker summary, .picker[open] .picker-panel, .shape-fill, .card, .app-preview,
+  .card-blog::before, .card-blog::after, .button, .text-link {
     transition: none;
     animation: none;
   }
