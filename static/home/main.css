@@ -329,6 +329,10 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
     --card-spatial-motion: 300ms linear(0, .249, .659, .952, 1.078, 1.091, 1.056, 1.02, .998, .991, 1);
     --card-effects-motion: 150ms linear(0, .237, .552, .764, .884, .945, .974, .988, .995, .998, 1);
   }
+  .card-blog {
+    /* Default spatial spring for the larger decorative shapes. */
+    --blog-art-motion: 400ms linear(0, .199, .521, .772, .919, .988, 1.012, 1.015, 1.011, 1.006, 1);
+  }
 }
 @media (hover: hover) {
   .card:hover:where(:not(:focus-visible, :active)) {
@@ -385,9 +389,8 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
   position: absolute;
   aspect-ratio: 1;
   pointer-events: none;
-  transform: translateY(calc(-.25rem * var(--card-art-offset))) rotate(calc(-26deg + 7deg * var(--card-art-offset)));
   border-radius: 65% 35% 56% 44% / 45% 65% 35% 55%;
-  transition: transform var(--card-spatial-motion);
+  transition: transform var(--blog-art-motion, 400ms cubic-bezier(.22, 1, .36, 1));
 }
 .card-blog::before {
   width: 55%;
@@ -395,6 +398,8 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
   inset-block-end: -18%;
   background: var(--secondary-art);
   opacity: .18;
+  transform: translate(calc(-.5rem * var(--card-art-offset)), calc(-.25rem * var(--card-art-offset)))
+    rotate(calc(-26deg + 8deg * var(--card-art-offset)));
 }
 .card-blog::after {
   width: 48%;
@@ -402,6 +407,7 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
   inset-block-end: -24%;
   border: 1px solid var(--secondary-art);
   opacity: .52;
+  transform: translateY(calc(-.5rem * var(--card-art-offset))) rotate(calc(-26deg - 4deg * var(--card-art-offset)));
 }
 .card-blog .card-content { padding-top: .8rem; }
 .blog-symbol {
