@@ -395,6 +395,14 @@ h2 { font-size: 1.38rem; margin-bottom: .72rem; line-height: 1.22; }
 .blog-symbol i:last-child { width: .76rem; }
 .blog-link { display: inline-block; margin-top: .85rem; font-size: .95rem; font-weight: 650; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .blog-symbol { transition: transform var(--state-motion); }
+  .card-blog::before, .card-blog::after { transition: transform 280ms cubic-bezier(.22, 1, .36, 1); }
+  .card-blog:is(:hover, :focus-visible) .blog-symbol { transform: translateY(-.2rem) rotate(-6deg); }
+  .card-blog:is(:hover, :focus-visible)::before { transform: translate(-.35rem, -.5rem) rotate(-14deg); }
+  .card-blog:is(:hover, :focus-visible)::after { transform: translate(-.15rem, -.3rem) rotate(-19deg); }
+}
+
 .site-footer {
   margin-block-start: clamp(1.1rem, 2.7vh, 2.2rem);
   border-block-start: 1px solid var(--outline-variant);
